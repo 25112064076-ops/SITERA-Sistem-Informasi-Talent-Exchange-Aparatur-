@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SITERA — Sistem Integrasi Talent Exchange Aparatur</title>
+    
+    <!-- Memuat Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Memuat Font Inter dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Konfigurasi Kustom Tailwind untuk Tipografi dan Palet GovTech Modern -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        gov: {
+                            50: '#f0f5ff',
+                            100: '#e0ebff',
+                            200: '#c7d9fe',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            800: '#1e3a8a',
+                            900: '#0f172a',
+                        },
+                        tealGov: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-gov-200 selection:text-gov-900 overflow-x-hidden">
+
+    <!-- =====================================================================
+         NAVIGASI UTAMA (Sticky Header dengan Menu Mobile Responsif)
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo & Identitas SITERA -->
+                <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-gov-800 to-tealGov-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Ikon SVG Kustom Melambangkan Integrasi & Sinergi Talenta -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-gov-900 leading-none">SITERA</span>
+                        <span class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5">Integrasi Talenta Lintas-OPD</span>
+                    </div>
+                </a>
+
+                <!-- Tautan Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Navigasi Utama">
+                    <a href="#tentang" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-gov-700 hover:bg-gov-50 rounded-lg transition-colors">Konsep & Posisi</a>
+                    <a href="#tahapan" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-gov-700 hover:bg-gov-50 rounded-lg transition-colors">6 Tahapan Alur</a>
+                    <a href="#peran" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-gov-700 hover:bg-gov-50 rounded-lg transition-colors">Peran & Kewenangan</a>
+                    <a href="#simulasi" class="ml-2 px-4 py-2.5 text-sm font-semibold text-white bg-gov-800 hover:bg-gov-700 rounded-xl shadow-sm hover:shadow transition-all flex items-center gap-2">
+                        <span>Simulasi Sistem</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobileMenuBtn" type="button" class="md:hidden p-3 rounded-xl text-slate-600 hover:text-gov-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-gov-600" aria-label="Buka menu navigasi">
+                    <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel Navigasi Mobile -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#tentang" class="mobile-nav-link block px-4 py-3 text-base font-medium text-slate-700 hover:bg-gov-50 hover:text-gov-800 rounded-xl">Konsep & Posisi</a>
+            <a href="#tahapan" class="mobile-nav-link block px-4 py-3 text-base font-medium text-slate-700 hover:bg-gov-50 hover:text-gov-800 rounded-xl">6 Tahapan Alur</a>
+            <a href="#peran" class="mobile-nav-link block px-4 py-3 text-base font-medium text-slate-700 hover:bg-gov-50 hover:text-gov-800 rounded-xl">Peran & Kewenangan</a>
+            <a href="#simulasi" class="mobile-nav-link block px-4 py-3 mt-2 text-center text-base font-semibold text-white bg-gov-800 hover:bg-gov-700 rounded-xl">Coba Simulasi Sistem</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         HERO SECTION (Pengenalan Utama SITERA)
+    ====================================================================== -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-gov-900 via-gov-800 to-slate-900 text-white pt-12 pb-20 sm:pt-20 sm:pb-28">
+        <!-- Dekorasi Latar Belakang Geometris Halus -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-tealGov-500 blur-3xl"></div>
+            <div class="absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-blue-500 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Kolom Kiri: Teks Utama -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-tealGov-100 text-xs sm:text-sm font-medium backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-tealGov-500 animate-pulse"></span>
+                        <span>Inovasi Manajemen SDM Sektor Publik Daerah</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        Optimalisasi Kompetensi ASN Lintas-OPD melalui <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-sky-300">SITERA</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        <strong class="text-white">Sistem Integrasi Talent Exchange Aparatur</strong> membantu pemerintah daerah mengoptimalkan pemanfaatan keahlian Aparatur Sipil Negara (ASN) melalui mekanisme penugasan proyek jangka pendek lintas-unit kerja—secara terukur, objektif, dan patuh pada ketentuan kepegawaian.
+                    </p>
+
+                    <!-- Tombol Aksi Utama -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <a href="#simulasi" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-gov-900 bg-teal-300 hover:bg-teal-200 rounded-xl shadow-lg shadow-teal-900/20 transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span>Coba Simulasi 6 Tahap</span>
+                        </a>
+                        <a href="#tahapan" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all">
+                            <span>Pelajari Alur Kerja</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </a>
+                    </div>
+
+                    <!-- Highlight Kepatuhan Singkat -->
+                    <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-300 border-t border-white/10">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-teal-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span>Sinergi e-Kinerja BKN</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-teal-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span>Berbasis BEI & 360°</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-teal-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span>Persetujuan Berjenjang</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kartu Visual Ringkasan Sistem -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-5">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-4">
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-teal-300 font-semibold">Ikhtisar Ekosistem</p>
+                                <h2 class="text-base sm:text-lg font-bold text-white">Siklus Penugasan Terintegrasi</h2>
+                            </div>
+                            <span class="px-2.5 py-1 text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 rounded-lg">Sistem Pendukung</span>
+                        </div>
+
+                        <!-- Mini Statistik Dinamis (Terhubung dengan State Simulasi) -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-slate-900/50 rounded-xl p-3.5 border border-white/10">
+                                <p class="text-xs text-slate-400">Proyek Lintas-OPD</p>
+                                <p id="heroStatProjects" class="text-2xl font-bold text-white mt-1">3</p>
+                                <p class="text-[11px] text-teal-300 mt-0.5">Terverifikasi BKPSDM</p>
+                            </div>
+                            <div class="bg-slate-900/50 rounded-xl p-3.5 border border-white/10">
+                                <p class="text-xs text-slate-400">Talenta Terpetakan</p>
+                                <p id="heroStatTalents" class="text-2xl font-bold text-white mt-1">6</p>
+                                <p class="text-[11px] text-sky-300 mt-0.5">Profil Kompetensi Sah</p>
+                            </div>
+                        </div>
+
+                        <!-- Ringkasan 6 Tahap Mini -->
+                        <div class="space-y-2.5">
+                            <p class="text-xs font-medium text-slate-300">Rantai Alur Tata Kelola:</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                                <div class="bg-white/5 border border-white/10 rounded-lg p-2.5 flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-md bg-teal-500/30 text-teal-200 flex items-center justify-center font-bold shrink-0">1</span>
+                                    <span class="text-slate-200 truncate">Pengajuan</span>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-lg p-2.5 flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-md bg-teal-500/30 text-teal-200 flex items-center justify-center font-bold shrink-0">2</span>
+                                    <span class="text-slate-200 truncate">Pemetaan</span>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-lg p-2.5 flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-md bg-teal-500/30 text-teal-200 flex items-center justify-center font-bold shrink-0">3</span>
+                                    <span class="text-slate-200 truncate">Rekomendasi</span>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-lg p-2.5 flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-md bg-teal-500/30 text-teal-200 flex items-center justify-center font-bold shrink-0">4</span>
+                                    <span class="text-slate-200 truncate">Persetujuan</span>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-lg p-2.5 flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-md bg-teal-500/30 text-teal-200 flex items-center justify-center font-bold shrink-0">5</span>
+                                    <span class="text-slate-200 truncate">Pelaksanaan</span>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-lg p-2.5 flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-md bg-teal-500/30 text-teal-200 flex items-center justify-center font-bold shrink-0">6</span>
+                                    <span class="text-slate-200 truncate">Evaluasi</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-500/15 border border-amber-400/30 rounded-xl p-3 text-xs text-amber-100 leading-relaxed">
+                            <strong>Prinsip Utama:</strong> SITERA tidak menggantikan sistem kepegawaian nasional, manajemen talenta, maupun e-Kinerja BKN, melainkan hadir sebagai penghubung operasional penugasan proyek lintas-OPD.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 1: KONSEP & POSISI SITERA DALAM EKOSISTEM KEPEGAWAIAN
+    ====================================================================== -->
+    <section id="tentang" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Seksi -->
+            <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+                <span class="inline-block px-3 py-1 rounded-full bg-gov-50 text-gov-700 text-xs font-bold uppercase tracking-wider mb-3">Konsep & Kedudukan Sistem</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">
+                    Menjembatani Keahlian ASN untuk Proyek Strategis Daerah
+                </h2>
+                <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Sering kali kompetensi spesifik yang dibutuhkan suatu OPD justru dimiliki oleh ASN di OPD lain. SITERA hadir memfasilitasi kolaborasi tersebut secara legal, terukur, dan terintegrasi tanpa mengganggu sistem eksisting.
+                </p>
+            </div>
+
+            <!-- Diagram Posisi Komplementer -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 mb-12">
+                <div class="grid grid-cols-1 lg:grid-cols-11 gap-6 items-center">
+                    <!-- Sistem Nasional Eksisting -->
+                    <div class="lg:col-span-5 space-y-3">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Sistem Nasional & Eksisting (Tetap Berlaku)</h3>
+                        <div class="grid grid-cols-1 gap-3">
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 font-bold text-xs">SIASN</div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 text-sm">Sistem Informasi Kepegawaian Nasional</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">Sumber data profil kepegawaian ASN yang sah dan terverifikasi.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 font-bold text-xs">SIMATA</div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 text-sm">Sistem Manajemen Talenta</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">Kerangka pemetaan potensi, kinerja, dan pengembangan karier jangka panjang.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 font-bold text-xs">BKN</div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 text-sm">e-Kinerja BKN</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">Pengelolaan Sasaran Kinerja Pegawai (SKP) dan penilaian kinerja resmi ASN.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Konektor Sinergi -->
+                    <div class="lg:col-span-1 flex lg:flex-col items-center justify-center gap-2 py-2">
+                        <div class="h-0.5 w-12 lg:w-0.5 lg:h-12 bg-tealGov-500/50 rounded-full"></div>
+                        <div class="px-3 py-1.5 rounded-full bg-tealGov-600 text-white text-xs font-bold shadow-sm whitespace-nowrap">
+                            Mendukung
+                        </div>
+                        <div class="h-0.5 w-12 lg:w-0.5 lg:h-12 bg-tealGov-500/50 rounded-full"></div>
+                    </div>
+
+                    <!-- Peran SITERA -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-gradient-to-br from-gov-900 to-gov-800 text-white p-6 rounded-2xl shadow-lg border border-gov-700">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-200 text-xs font-semibold mb-3">
+                                Sistem Pendukung Terintegrasi
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Peran Strategis SITERA</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                                Mengintegrasikan alur operasional penugasan proyek jangka pendek lintas-OPD secara end-to-end dengan tetap menjaga kewenangan dan ketentuan kepegawaian:
+                            </p>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-teal-400 font-bold mt-0.5">✓</span>
+                                    <span>Pengajuan & verifikasi kebutuhan proyek lintas-OPD</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-teal-400 font-bold mt-0.5">✓</span>
+                                    <span>Pemetaan & pencocokan kompetensi objektif (BEI, Tes, 360°)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-teal-400 font-bold mt-0.5">✓</span>
+                                    <span>Persetujuan berjenjang (OPD Asal, Penerima, & BKPSDM)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-teal-400 font-bold mt-0.5">✓</span>
+                                    <span>Pemantauan progres & dokumentasi evaluasi talenta</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Pilar Nilai Utama -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-gov-200 hover:shadow-md transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-gov-50 text-gov-700 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-2">Mobilitas Lincah</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Memungkinkan ASN berkontribusi pada proyek strategis di luar unit kerja asal secara fleksibel dan berjangka pendek.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-tealGov-200 hover:shadow-md transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-tealGov-50 text-tealGov-700 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-2">Berbasis Kompetensi</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Menggabungkan data profil sah dengan penilaian BEI, tes kemampuan, dan 360-degree feedback demi objektivitas tinggi.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-gov-200 hover:shadow-md transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-2">Kepatuhan & Kontrol</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Rekomendasi sistem bukan keputusan otomatis. Persetujuan OPD asal dan BKPSDM menjaga keberlangsungan tugas utama.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-tealGov-200 hover:shadow-md transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-2">Rekam Jejak Talenta</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Hasil evaluasi didokumentasikan secara akuntabel sebagai informasi pendukung pengembangan kompetensi dan penugasan berikutnya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 2: 6 TAHAPAN PELAKSANAAN SITERA (Interaktif & Mendalam)
+    ====================================================================== -->
+    <section id="tahapan" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
+                <span class="inline-block px-3 py-1 rounded-full bg-tealGov-100 text-tealGov-700 text-xs font-bold uppercase tracking-wider mb-3">Arsitektur Proses Bisnis</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">
+                    Enam Tahapan Terintegrasi SITERA
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                    Klik setiap tahapan di bawah ini untuk melihat rincian mekanisme, metode penilaian, aktor yang terlibat, dan keluaran dokumennya.
+                </p>
+            </div>
+
+            <!-- Navigasi Pill 6 Tahapan -->
+            <div id="stageTabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-8" role="tablist">
+                <!-- Diisi dinamis oleh JavaScript agar sinkron dengan konten -->
+            </div>
+
+            <!-- Kartu Detail Tahapan Aktif -->
+            <div id="stageDetailCard" class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden transition-all">
+                <!-- Diisi dinamis oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 3: SIMULASI INTERAKTIF PORTAL SITERA (End-to-End 6 Tahap)
+    ====================================================================== -->
+    <section id="simulasi" class="py-16 sm:py-24 bg-gradient-to-b from-white to-slate-100 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Simulasi -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gov-100 text-gov-800 text-xs font-bold uppercase tracking-wider mb-3">
+                        <span class="w-2 h-2 rounded-full bg-gov-600"></span>
+                        Sandbox Interaktif
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                        Simulasi Portal Operasional SITERA
+                    </h2>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
+                        Rasakan langsung alur kerja SITERA dari pengajuan proyek oleh OPD penerima, pencocokan kompetensi berbasis BEI & 360°, persetujuan OPD asal, penerbitan dokumen tugas, hingga evaluasi akhir.
+                    </p>
+                </div>
+                <button id="resetSimBtn" type="button" class="self-start md:self-auto px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl shadow-sm transition-colors flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    <span>Reset Data Simulasi</span>
+                </button>
+            </div>
+
+            <!-- Kontainer Aplikasi Simulasi -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+                <!-- Bar Tab Langkah Simulasi -->
+                <div class="bg-slate-900 px-4 py-3 sm:px-6 overflow-x-auto">
+                    <div class="flex items-center gap-2 min-w-max" id="simNavTabs">
+                        <button type="button" data-sim-tab="1" class="sim-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-tealGov-600 text-white">
+                            <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-xs">1</span>
+                            <span>Pengajuan & Verifikasi</span>
+                        </button>
+                        <button type="button" data-sim-tab="2" class="sim-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-slate-300 hover:bg-white/10">
+                            <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-xs">2-3</span>
+                            <span>Pemetaan & Rekomendasi</span>
+                        </button>
+                        <button type="button" data-sim-tab="4" class="sim-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-slate-300 hover:bg-white/10">
+                            <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-xs">4</span>
+                            <span>Persetujuan & Dokumen</span>
+                        </button>
+                        <button type="button" data-sim-tab="5" class="sim-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-slate-300 hover:bg-white/10">
+                            <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-xs">5</span>
+                            <span>Pemantauan Progres</span>
+                        </button>
+                        <button type="button" data-sim-tab="6" class="sim-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-slate-300 hover:bg-white/10">
+                            <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-xs">6</span>
+                            <span>Evaluasi & Dokumentasi</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Area Konten Simulasi Dinamis -->
+                <div class="p-5 sm:p-8">
+                    
+                    <!-- PANEL SIMULASI 1: PENGAJUAN PROYEK & VERIFIKASI BKPSDM -->
+                    <div id="simPanel1" class="sim-panel space-y-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                            <!-- Form Pengajuan OPD Penerima -->
+                            <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span class="px-2.5 py-1 rounded-md bg-gov-100 text-gov-800 text-xs font-bold">Peran: OPD Penerima</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-1">Ajukan Kebutuhan Proyek Baru</h3>
+                                <p class="text-xs text-slate-500 mb-4">Lengkapi rincian kebutuhan kompetensi proyek jangka pendek untuk diverifikasi BKPSDM.</p>
+
+                                <form id="projectForm" class="space-y-3.5">
+                                    <div>
+                                        <label for="projName" class="block text-xs font-semibold text-slate-700 mb-1">Nama Proyek *</label>
+                                        <input id="projName" type="text" required placeholder="Contoh: Integrasi Dashboard Retribusi Digital" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-gov-600 focus:border-gov-600 outline-none bg-white">
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label for="projOpd" class="block text-xs font-semibold text-slate-700 mb-1">OPD Penerima *</label>
+                                            <select id="projOpd" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-gov-600 outline-none bg-white">
+                                                <option value="Badan Pendapatan Daerah (Bapenda)">Bapenda</option>
+                                                <option value="Dinas Kesehatan">Dinas Kesehatan</option>
+                                                <option value="Dinas Pekerjaan Umum & Penataan Ruang">Dinas PUPR</option>
+                                                <option value="Dinas Pariwisata & Ekonomi Kreatif">Dinas Pariwisata</option>
+                                                <option value="Badan Perencanaan Pembangunan Daerah">Bappeda</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="projComp" class="block text-xs font-semibold text-slate-700 mb-1">Kompetensi Utama *</label>
+                                            <select id="projComp" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-gov-600 outline-none bg-white">
+                                                <option value="Analisis Data & SPBE">Analisis Data & SPBE</option>
+                                                <option value="Hukum & Regulasi Daerah">Hukum & Regulasi Daerah</option>
+                                                <option value="Keuangan & Audit Publik">Keuangan & Audit Publik</option>
+                                                <option value="Manajemen Proyek & Infrastruktur">Manajemen Proyek & Infrastruktur</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="projDesc" class="block text-xs font-semibold text-slate-700 mb-1">Latar Belakang & Uraian Pekerjaan *</label>
+                                        <textarea id="projDesc" rows="2" required placeholder="Jelaskan urgensi proyek dan ruang lingkup tugas ASN yang ditugaskan..." class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-gov-600 outline-none bg-white"></textarea>
+                                    </div>
+                                    <div>
+                                        <label for="projOutput" class="block text-xs font-semibold text-slate-700 mb-1">Target Keluaran (Output) *</label>
+                                        <input id="projOutput" type="text" required placeholder="Contoh: Prototipe Dashboard & Dokumen SOP Terpadu" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-gov-600 outline-none bg-white">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label for="projDuration" class="block text-xs font-semibold text-slate-700 mb-1">Durasi Penugasan</label>
+                                            <select id="projDuration" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-gov-600 outline-none bg-white">
+                                                <option value="1 Bulan (4 Minggu)">1 Bulan</option>
+                                                <option value="2 Bulan (8 Minggu)">2 Bulan</option>
+                                                <option value="3 Bulan (12 Minggu)" selected>3 Bulan</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="projQuota" class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Pegawai</label>
+                                            <input id="projQuota" type="number" min="1" max="5" value="1" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-gov-600 outline-none bg-white">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="w-full py-3 px-4 bg-gov-800 hover:bg-gov-700 text-white font-semibold text-sm rounded-xl shadow transition-colors">
+                                        Kirim Pengajuan ke BKPSDM
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Daftar Proyek & Panel Verifikasi BKPSDM -->
+                            <div class="lg:col-span-7 space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <span class="px-2.5 py-1 rounded-md bg-tealGov-100 text-tealGov-700 text-xs font-bold">Peran: BKPSDM / Unit Manajemen Talenta</span>
+                                        <h3 class="text-lg font-bold text-slate-900 mt-1.5">Daftar Pengajuan & Verifikasi Proyek</h3>
+                                    </div>
+                                    <span class="text-xs text-slate-500">Pastikan kesesuaian dengan tugas organisasi</span>
+                                </div>
+                                
+                                <div id="projectListContainer" class="space-y-3.5">
+                                    <!-- Dirender oleh JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PANEL SIMULASI 2 & 3: PEMETAAN KOMPETENSI & REKOMENDASI KANDIDAT -->
+                    <div id="simPanel2" class="sim-panel hidden space-y-6">
+                        <!-- Pemilih Proyek Terverifikasi -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-tealGov-100 text-tealGov-700 text-xs font-bold">Tahap 2 & 3</span>
+                                    <h3 class="font-bold text-slate-900 text-base">Pemetaan Kompetensi & Rekomendasi Kandidat ASN</h3>
+                                </div>
+                                <p class="text-xs text-slate-600">Pilih proyek terverifikasi untuk melihat kandidat ASN hasil pencocokan profil sah, BEI, tes kemampuan, dan 360° feedback.</p>
+                            </div>
+                            <div class="w-full md:w-80">
+                                <label for="matchProjectSelect" class="sr-only">Pilih Proyek Terverifikasi</label>
+                                <select id="matchProjectSelect" class="w-full px-3.5 py-2.5 text-sm font-medium rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-gov-600 outline-none">
+                                    <!-- Diisi oleh JS -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Banner Disclaimer Tata Kelola -->
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
+                            <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <p class="text-xs sm:text-sm text-amber-900">
+                                <strong>Catatan Tata Kelola:</strong> Daftar rekomendasi di bawah ini merupakan <em>bahan pertimbangan</em> bagi BKPSDM dan OPD Penerima, <strong>bukan keputusan otomatis</strong>. Pemilihan akhir tetap mempertimbangkan ketersediaan waktu, beban kerja, pengalaman, serta kebutuhan OPD asal.
+                            </p>
+                        </div>
+
+                        <!-- Grid Kandidat Hasil Pencocokan -->
+                        <div id="candidateGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            <!-- Dirender oleh JS -->
+                        </div>
+                    </div>
+
+                    <!-- PANEL SIMULASI 4: PERSETUJUAN OPD ASAL & DOKUMEN PENUGASAN -->
+                    <div id="simPanel4" class="sim-panel hidden space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200">
+                            <div>
+                                <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">Peran: OPD Asal & BKPSDM</span>
+                                <h3 class="text-lg font-bold text-slate-900 mt-1.5">Persetujuan Penugasan & Administrasi Surat Tugas</h3>
+                                <p class="text-xs sm:text-sm text-slate-600">OPD asal meninjau keberlangsungan pekerjaan utama & beban kerja pegawai sebelum menyetujui penugasan.</p>
+                            </div>
+                        </div>
+
+                        <div id="approvalListContainer" class="space-y-4">
+                            <!-- Dirender oleh JS -->
+                        </div>
+                    </div>
+
+                    <!-- PANEL SIMULASI 5: PELAKSANAAN & PEMANTAUAN PENUGASAN -->
+                    <div id="simPanel5" class="sim-panel hidden space-y-6">
+                        <div class="pb-4 border-b border-slate-200">
+                            <span class="px-2.5 py-1 rounded-md bg-gov-100 text-gov-800 text-xs font-bold">Peran: OPD Penerima (Arahan Teknis) & OPD Asal (Tugas Utama)</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1.5">Pelaksanaan & Pemantauan Perkembangan Proyek</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">Pantau pencapaian target keluaran proyek secara transparan oleh pihak berwenang sambil memastikan tugas utama di OPD asal tetap terjaga.</p>
+                        </div>
+
+                        <div id="monitoringListContainer" class="space-y-5">
+                            <!-- Dirender oleh JS -->
+                        </div>
+                    </div>
+
+                    <!-- PANEL SIMULASI 6: EVALUASI & DOKUMENTASI HASIL PENUGASAN -->
+                    <div id="simPanel6" class="sim-panel hidden space-y-6">
+                        <div class="pb-4 border-b border-slate-200">
+                            <span class="px-2.5 py-1 rounded-md bg-purple-100 text-purple-800 text-xs font-bold">Penilaian Bersama: OPD Penerima & OPD Asal</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1.5">Evaluasi Kinerja Proyek & Dokumentasi Talenta ASN</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">Hasil evaluasi didokumentasikan sebagai informasi pendukung pengembangan kompetensi dan manajemen talenta sesuai ketentuan kepegawaian.</p>
+                        </div>
+
+                        <div id="evaluationListContainer" class="space-y-6">
+                            <!-- Dirender oleh JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 4: MATRIKS PERAN & KEWENANGAN PEMANGKU KEPENTINGAN
+    ====================================================================== -->
+    <section id="peran" class="py-16 sm:py-24 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <span class="inline-block px-3 py-1 rounded-full bg-gov-50 text-gov-700 text-xs font-bold uppercase tracking-wider mb-3">Tata Kelola Kolaboratif</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">
+                    Pembagian Peran & Kewenangan Lintas Unit
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                    Keberhasilan penugasan lintas-OPD bertumpu pada kejelasan kewenangan antara pengelola talenta, unit penerima, unit asal, dan pegawai ASN.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- OPD Penerima -->
+                <div class="rounded-2xl border border-slate-200 p-6 bg-slate-50/70 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-gov-800 text-white flex items-center justify-center font-bold text-sm mb-4 shadow-sm">OPD-P</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">OPD Penerima</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-600 flex-1">
+                        <li class="flex gap-2"><span class="text-gov-600 font-bold">•</span><span>Mengajukan kebutuhan proyek, uraian tugas, kompetensi, & target keluaran.</span></li>
+                        <li class="flex gap-2"><span class="text-gov-600 font-bold">•</span><span>Memilih kandidat bersama BKPSDM dari daftar rekomendasi.</span></li>
+                        <li class="flex gap-2"><span class="text-gov-600 font-bold">•</span><span>Memberikan arahan teknis & memantau progres pekerjaan.</span></li>
+                        <li class="flex gap-2"><span class="text-gov-600 font-bold">•</span><span>Menilai capaian keluaran, ketepatan waktu, & kualitas hasil.</span></li>
+                    </ul>
+                </div>
+
+                <!-- BKPSDM -->
+                <div class="rounded-2xl border border-tealGov-200 p-6 bg-tealGov-50/40 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-tealGov-600 text-white flex items-center justify-center font-bold text-sm mb-4 shadow-sm">BKPSDM</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">BKPSDM / Unit Talenta</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-600 flex-1">
+                        <li class="flex gap-2"><span class="text-tealGov-600 font-bold">•</span><span>Memverifikasi urgensi & kesesuaian kebutuhan proyek organisasi.</span></li>
+                        <li class="flex gap-2"><span class="text-tealGov-600 font-bold">•</span><span>Mengelola pemetaan kompetensi berbasis BEI, tes, & 360° feedback.</span></li>
+                        <li class="flex gap-2"><span class="text-tealGov-600 font-bold">•</span><span>Memproses administrasi & penerbitan dokumen penugasan sah.</span></li>
+                        <li class="flex gap-2"><span class="text-tealGov-600 font-bold">•</span><span>Mendokumentasikan evaluasi untuk manajemen talenta ASN.</span></li>
+                    </ul>
+                </div>
+
+                <!-- OPD Asal -->
+                <div class="rounded-2xl border border-slate-200 p-6 bg-slate-50/70 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-sm mb-4 shadow-sm">OPD-A</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">OPD Asal</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-600 flex-1">
+                        <li class="flex gap-2"><span class="text-amber-600 font-bold">•</span><span>Menilai beban kerja & keberlangsungan tugas utama pegawai.</span></li>
+                        <li class="flex gap-2"><span class="text-amber-600 font-bold">•</span><span>Memberikan persetujuan atau penyesuaian jadwal penugasan.</span></li>
+                        <li class="flex gap-2"><span class="text-amber-600 font-bold">•</span><span>Tetap bertanggung jawab atas pengelolaan kepegawaian & tugas inti.</span></li>
+                        <li class="flex gap-2"><span class="text-amber-600 font-bold">•</span><span>Terlibat dalam evaluasi perkembangan kompetensi pegawainya.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Pegawai ASN -->
+                <div class="rounded-2xl border border-slate-200 p-6 bg-slate-50/70 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-slate-800 text-white flex items-center justify-center font-bold text-sm mb-4 shadow-sm">ASN</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Pegawai ASN</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-600 flex-1">
+                        <li class="flex gap-2"><span class="text-slate-800 font-bold">•</span><span>Memutakhirkan bukti keterampilan, pelatihan, & sertifikasi sah.</span></li>
+                        <li class="flex gap-2"><span class="text-slate-800 font-bold">•</span><span>Mengonfirmasi ketersediaan waktu saat direkomendasikan.</span></li>
+                        <li class="flex gap-2"><span class="text-slate-800 font-bold">•</span><span>Melaksanakan proyek sesuai target & jangka waktu penugasan.</span></li>
+                        <li class="flex gap-2"><span class="text-slate-800 font-bold">•</span><span>Memperoleh portofolio pengalaman untuk pengembangan karier.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER RESMI
+    ====================================================================== -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
+                <div class="md:col-span-6 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-gov-600 to-tealGov-500 flex items-center justify-center text-white font-bold">S</div>
+                        <span class="text-xl font-extrabold text-white tracking-tight">SITERA</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+                        Sistem Integrasi Talenta dan Penugasan Antar-OPD. Inovasi manajemen sumber daya manusia sektor publik untuk mendorong kolaborasi proyek lintas-unit kerja berbasis kompetensi dan kepatuhan regulasi kepegawaian.
+                    </p>
+                </div>
+                <div class="md:col-span-3 space-y-2">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Navigasi</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#beranda" class="hover:text-teal-300 transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-teal-300 transition-colors">Konsep & Posisi</a></li>
+                        <li><a href="#tahapan" class="hover:text-teal-300 transition-colors">6 Tahapan Alur</a></li>
+                        <li><a href="#simulasi" class="hover:text-teal-300 transition-colors">Simulasi Portal</a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-3 space-y-2">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Prinsip Kepatuhan</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li>• Komplementer terhadap SIASN & e-Kinerja BKN</li>
+                        <li>• Akses data profil ASN secara sah & terbatas</li>
+                        <li>• Penugasan berbasis persetujuan berjenjang</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 SITERA — Inovasi Manajemen Talenta Sektor Publik Pemerintah Daerah.</p>
+                <p>Dirancang sebagai sistem pendukung tata kelola ASN berbasis kompetensi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL DOKUMEN PENUGASAN (Surat Tugas Resmi SITERA)
+    ====================================================================== -->
+    <div id="docModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-fadeIn">
+            <div class="px-6 py-4 bg-gov-900 text-white flex items-center justify-between">
+                <div>
+                    <p class="text-[11px] uppercase tracking-wider text-teal-300 font-semibold">Administrasi Kepegawaian SITERA</p>
+                    <h3 class="text-base sm:text-lg font-bold">Pratinjau Dokumen Penugasan Lintas-OPD</h3>
+                </div>
+                <button id="closeDocModal" type="button" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10" aria-label="Tutup pratinjau">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="docModalBody" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700">
+                <!-- Diisi dinamis oleh JS -->
+            </div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-3">
+                <button id="copyDocBtn" type="button" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-gov-800 bg-gov-100 hover:bg-gov-200 rounded-xl transition-colors">
+                    Salin Ringkasan Dokumen
+                </button>
+                <button id="closeDocModalBtn" type="button" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-gov-800 hover:bg-gov-700 rounded-xl transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         NOTIFIKASI TOAST (Pengganti alert() untuk UX yang ramah)
+    ====================================================================== -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- =====================================================================
+         LOGIKA JAVASCRIPT INTERAKTIF SITERA
+    ====================================================================== -->
+    <script>
+        /**
+         * SITERA Interactive Application Script
+         * Mengelola:
+         * 1. Navigasi responsif & interaktivitas 6 tahapan konsep
+         * 2. Simulasi penuh 6 tahapan penugasan lintas-OPD (State Management)
+         * 3. Pencocokan kompetensi berbasis profil sah, BEI, tes kemampuan, & 360° feedback
+         * 4. Generasi pratinjau Dokumen Penugasan & sistem notifikasi toast
+         */
+
+        // =========================================================================
+        // 1. DATA STATIS 6 TAHAPAN SITERA (Sesuai Ketentuan Konsep)
+        // =========================================================================
+        const stagesData = [
+            {
+                id: 1,
+                shortTitle: "Pengajuan Proyek",
+                title: "Tahap 1: Pengajuan Kebutuhan Proyek",
+                actors: ["OPD Penerima", "BKPSDM / Unit Manajemen Talenta"],
+                badgeColor: "bg-blue-100 text-blue-800",
+                summary: "OPD yang membutuhkan dukungan kompetensi tertentu mengajukan usulan proyek jangka pendek secara terstruktur, yang kemudian diverifikasi oleh BKPSDM.",
+                details: [
+                    "OPD penerima mengisi informasi lengkap: nama proyek, latar belakang kebutuhan, uraian pekerjaan, kompetensi yang diperlukan, target keluaran, durasi penugasan, serta jumlah pegawai yang dibutuhkan.",
+                    "BKPSDM atau unit pengelola manajemen talenta melakukan verifikasi substansi pengajuan.",
+                    "Verifikasi memastikan bahwa kebutuhan benar-benar berkaitan dengan tugas organisasi dan tepat dipenuhi melalui mekanisme penugasan sementara lintas-OPD."
+                ],
+                highlightsTitle: "Elemen Wajib Pengajuan",
+                highlights: ["Nama & Latar Belakang", "Uraian Pekerjaan", "Kompetensi Diperlukan", "Target Keluaran", "Durasi & Jumlah ASN"]
+            },
+            {
+                id: 2,
+                shortTitle: "Pemetaan Kompetensi",
+                title: "Tahap 2: Pemetaan dan Pencocokan Kompetensi Pegawai",
+                actors: ["Sistem SITERA", "BKPSDM", "Basis Data Profil ASN Sah"],
+                badgeColor: "bg-teal-100 text-teal-800",
+                summary: "SITERA memanfaatkan profil ASN yang tersedia dan dapat diakses secara sah untuk memetakan serta mencocokkan kompetensi kandidat dengan kebutuhan proyek.",
+                details: [
+                    "Informasi yang dianalisis tidak hanya pendidikan dan jabatan, tetapi juga keterampilan teknis, pengalaman pekerjaan, pelatihan, sertifikasi relevan, serta bukti kemampuan pegawai.",
+                    "Mengadopsi prinsip manajemen SDM berbasis kompetensi yang objektif dan terukur.",
+                    "Diperkuat melalui tiga metode penilaian terstandar: Behavioral Event Interview (BEI), Tes Kemampuan, dan 360-degree feedback untuk akurasi pencocokan."
+                ],
+                highlightsTitle: "Metode Penilaian Objektif",
+                highlights: ["Behavioral Event Interview (BEI)", "Tes Kemampuan Teknis", "360-Degree Feedback", "Portofolio & Sertifikasi"]
+            },
+            {
+                id: 3,
+                shortTitle: "Rekomendasi Kandidat",
+                title: "Tahap 3: Rekomendasi Kandidat",
+                actors: ["Sistem SITERA", "BKPSDM", "OPD Penerima"],
+                badgeColor: "bg-indigo-100 text-indigo-800",
+                summary: "Menampilkan daftar ASN dengan tingkat kesesuaian kompetensi tertinggi sebagai bahan pertimbangan pengambilan keputusan—bukan keputusan otomatis.",
+                details: [
+                    "Sistem menyajikan peringkat kandidat beserta rincian tingkat kecocokan kompetensi terhadap syarat proyek.",
+                    "Rekomendasi berfungsi sebagai alat bantu pertimbangan bagi BKPSDM dan OPD penerima, bukan penunjukan otomatis oleh algoritma.",
+                    "Pemilihan akhir wajib mempertimbangkan ketersediaan waktu, beban kerja saat ini, pengalaman, kebutuhan OPD asal, serta kesesuaian persyaratan pekerjaan."
+                ],
+                highlightsTitle: "Faktor Pertimbangan Akhir",
+                highlights: ["Ketersediaan Waktu", "Beban Kerja Aktual", "Pengalaman Relevan", "Kebutuhan OPD Asal"]
+            },
+            {
+                id: 4,
+                shortTitle: "Persetujuan Tugas",
+                title: "Tahap 4: Persetujuan Penugasan",
+                actors: ["Pegawai ASN", "OPD Asal", "BKPSDM / Pejabat Berwenang"],
+                badgeColor: "bg-amber-100 text-amber-800",
+                summary: "Konfirmasi ketersediaan kandidat, telaah persetujuan dari OPD asal untuk menjaga tugas inti, hingga penerbitan dokumen penugasan resmi.",
+                details: [
+                    "Kandidat terpilih dikonfirmasi ketersediaannya dan diajukan kepada pimpinan OPD asal untuk memperoleh persetujuan resmi.",
+                    "OPD asal menimbang keberlangsungan pekerjaan utama dan proporsi beban kerja pegawai sebelum menyetujui.",
+                    "Setelah disetujui, BKPSDM atau pejabat berwenang memproses administrasi dokumen penugasan sesuai peraturan perundang-undangan kepegawaian."
+                ],
+                highlightsTitle: "Muatan Minimal Dokumen Penugasan",
+                highlights: ["Identitas Pegawai", "OPD Asal & Penerima", "Uraian & Target Keluaran", "Jangka Waktu & Pembagian Tanggung Jawab", "Pejabat Pemberi Persetujuan"]
+            },
+            {
+                id: 5,
+                shortTitle: "Pelaksanaan & Pantau",
+                title: "Tahap 5: Pelaksanaan dan Pemantauan Penugasan",
+                actors: ["Pegawai ASN", "OPD Penerima", "OPD Asal", "BKPSDM"],
+                badgeColor: "bg-emerald-100 text-emerald-800",
+                summary: "Eksekusi proyek sesuai target dan tenggat waktu dengan pembagian pengawasan teknis dan kepegawaian yang transparan.",
+                details: [
+                    "Pegawai melaksanakan penugasan proyek berdasarkan target keluaran dan jangka waktu yang telah ditetapkan dalam dokumen tugas.",
+                    "OPD penerima bertanggung jawab memberikan arahan teknis serta memantau perkembangan pekerjaan proyek.",
+                    "OPD asal tetap bertanggung jawab atas pengelolaan kepegawaian dan keberlangsungan tugas utama pegawai sesuai pengaturan penugasan.",
+                    "Fitur pemantauan perkembangan proyek memastikan progres dapat diketahui oleh pihak-pihak berwenang secara real-time."
+                ],
+                highlightsTitle: "Kendali Pelaksanaan",
+                highlights: ["Arahan Teknis OPD Penerima", "Keberlangsungan Tugas OPD Asal", "Pelacakan Milestone Proyek", "Transparansi Pihak Berwenang"]
+            },
+            {
+                id: 6,
+                shortTitle: "Evaluasi & Arsip",
+                title: "Tahap 6: Evaluasi dan Dokumentasi Hasil Penugasan",
+                actors: ["OPD Penerima", "OPD Asal", "BKPSDM"],
+                badgeColor: "bg-purple-100 text-purple-800",
+                summary: "Penilaian menyeluruh atas capaian proyek dan perkembangan kompetensi pegawai yang didokumentasikan untuk manajemen talenta berkelanjutan.",
+                details: [
+                    "Evaluasi mencakup pencapaian keluaran proyek, ketepatan waktu, kualitas pekerjaan, kontribusi pegawai, serta pengalaman dan kompetensi baru yang berkembang.",
+                    "Penilaian bersifat kolaboratif: melibatkan OPD penerima (pengguna hasil kerja) dan OPD asal (pemantau perkembangan pegawai).",
+                    "Hasil evaluasi didokumentasikan sebagai informasi pendukung pengembangan kompetensi dan bahan pertimbangan penugasan berikutnya, sesuai ketentuan pengelolaan kinerja & data kepegawaian."
+                ],
+                highlightsTitle: "Aspek Evaluasi & Pemanfaatan",
+                highlights: ["Capaian & Kualitas Keluaran", "Ketepatan Waktu & Kontribusi", "Pertumbuhan Kompetensi", "Portofolio Manajemen Talenta"]
+            }
+        ];
+
+        // =========================================================================
+        // 2. DATA AWAL SIMULASI (Mock Data Realistis Sektor Publik Daerah)
+        // =========================================================================
+        const getInitialState = () => ({
+            projects: [
+                {
+                    id: "PRJ-01",
+                    name: "Optimalisasi Dashboard Analitik Pajak & Retribusi Daerah",
+                    opdPenerima: "Badan Pendapatan Daerah (Bapenda)",
+                    competency: "Analisis Data & SPBE",
+                    description: "Integrasi data penerimaan daerah lintas sektor untuk deteksi dini potensi kebocoran pajak serta penyusunan visualisasi eksekutif.",
+                    output: "Dashboard Analitik Real-Time & Dokumen Arsitektur Data",
+                    duration: "3 Bulan (12 Minggu)",
+                    quota: 1,
+                    status: "verified" // pending | verified
+                },
+                {
+                    id: "PRJ-02",
+                    name: "Harmonisasi Rancangan Perbup Layanan Kesehatan Digital",
+                    opdPenerima: "Dinas Kesehatan",
+                    competency: "Hukum & Regulasi Daerah",
+                    description: "Penyusunan naskah akademik dan harmonisasi regulasi rekam medis elektronik puskesmas agar selaras dengan peraturan nasional.",
+                    output: "Draft Final Peraturan Kepala Daerah & Naskah Kajian Hukum",
+                    duration: "2 Bulan (8 Minggu)",
+                    quota: 1,
+                    status: "verified"
+                },
+                {
+                    id: "PRJ-03",
+                    name: "Pendampingan Audit Probity Pengadaan Infrastruktur Strategis",
+                    opdPenerima: "Dinas Pekerjaan Umum & Penataan Ruang",
+                    competency: "Keuangan & Audit Publik",
+                    description: "Review kepatuhan dokumen perencanaan dan efisiensi anggaran proyek jalan penghubung sentra ekonomi daerah.",
+                    output: "Laporan Rekomendasi Probity Audit & Matriks Mitigasi Risiko",
+                    duration: "1 Bulan (4 Minggu)",
+                    quota: 1,
+                    status: "pending"
+                }
+            ],
+            talents: [
+                {
+                    id: "ASN-101",
+                    nip: "19890412 201503 1 004",
+                    name: "Budi Santoso, S.Kom., M.T.",
+                    jabatan: "Pranata Komputer Ahli Muda",
+                    opdAsal: "Dinas Komunikasi dan Informatika",
+                    education: "S2 Teknik Informatika",
+                    skills: ["Analisis Data & SPBE", "Business Intelligence", "Keamanan Informasi"],
+                    certifications: "Certified Data Analyst, SPBE Architect",
+                    experience: "7 thn integrasi sistem pemerintahan daerah",
+                    beiScore: 92,
+                    testScore: 95,
+                    feedback360: 90,
+                    workload: 65, // persentase beban kerja di OPD asal
+                    availability: "Tersedia (Paruh Waktu Proyek)",
+                    portfolio: ["Arsitektur Satu Data Daerah 2025"]
+                },
+                {
+                    id: "ASN-102",
+                    nip: "19920825 201802 2 007",
+                    name: "Siti Rahmawati, S.Stat.",
+                    jabatan: "Statistisi Ahli Pertama",
+                    opdAsal: "Badan Perencanaan Pembangunan Daerah",
+                    education: "S1 Statistika",
+                    skills: ["Analisis Data & SPBE", "Pemodelan Prediktif", "Visualisasi Data"],
+                    certifications: "Pelatihan Data Science Sektor Publik LAN",
+                    experience: "5 thn analisis makroekonomi & data sektoral",
+                    beiScore: 88,
+                    testScore: 91,
+                    feedback360: 89,
+                    workload: 55,
+                    availability: "Tersedia Penuh",
+                    portfolio: ["Kajian Indeks Pembangunan Daerah 2025"]
+                },
+                {
+                    id: "ASN-103",
+                    nip: "19851103 201101 1 002",
+                    name: "Dr. Hendra Wijaya, S.H., M.H.",
+                    jabatan: "Perancang Peraturan Perundang-undangan Ahli Madya",
+                    opdAsal: "Bagian Hukum Sekretariat Daerah",
+                    education: "S3 Ilmu Hukum",
+                    skills: ["Hukum & Regulasi Daerah", "Legal Drafting", "Tata Kelola SPBE"],
+                    certifications: "Sertifikasi Perancang Perundang-undangan Kemenkumham",
+                    experience: "12 thn harmonisasi Perda & Perbup",
+                    beiScore: 94,
+                    testScore: 93,
+                    feedback360: 92,
+                    workload: 70,
+                    availability: "Tersedia (Koordinasi Jadwal)",
+                    portfolio: ["Harmonisasi Perda Transformasi Digital 2024"]
+                },
+                {
+                    id: "ASN-104",
+                    nip: "19900217 201403 2 009",
+                    name: "Dina Kartika, S.E., Ak., M.Ak.",
+                    jabatan: "Auditor Ahli Muda",
+                    opdAsal: "Inspektorat Daerah",
+                    education: "S2 Akuntansi Sektor Publik",
+                    skills: ["Keuangan & Audit Publik", "Probity Audit", "Manajemen Risiko"],
+                    certifications: "CGCAE, Sertifikasi Auditor BPKP",
+                    experience: "9 thn audit kinerja & pengadaan barang/jasa",
+                    beiScore: 91,
+                    testScore: 94,
+                    feedback360: 90,
+                    workload: 60,
+                    availability: "Tersedia (Paruh Waktu Proyek)",
+                    portfolio: ["Evaluasi AKIP Lintas Perangkat Daerah"]
+                },
+                {
+                    id: "ASN-105",
+                    nip: "19870719 201402 1 003",
+                    name: "Arif Nugroho, S.T., M.Eng.",
+                    jabatan: "Teknik Jalan dan Jembatan Ahli Muda",
+                    opdAsal: "Dinas Perumahan dan Kawasan Permukiman",
+                    education: "S2 Manajemen Konstruksi",
+                    skills: ["Manajemen Proyek & Infrastruktur", "Analisis RAB", "Pengawasan Mutu"],
+                    certifications: "Ahli Madya Manajemen Proyek Konstruksi",
+                    experience: "10 thn manajemen proyek infrastruktur daerah",
+                    beiScore: 87,
+                    testScore: 89,
+                    feedback360: 88,
+                    workload: 75,
+                    availability: "Terbatas (Perlu Telaah OPD Asal)",
+                    portfolio: ["Revitalisasi Drainase Perkotaan 2025"]
+                },
+                {
+                    id: "ASN-106",
+                    nip: "19930514 201903 2 011",
+                    name: "Lestari Putri, S.H., M.Kn.",
+                    jabatan: "Analis Hukum Ahli Pertama",
+                    opdAsal: "Dinas Penanaman Modal & PTSP",
+                    education: "S2 Kenotariatan",
+                    skills: ["Hukum & Regulasi Daerah", "Perizinan Berusaha", "Kajian Kebijakan"],
+                    certifications: "Diklat Legal Audit Pemerintahan",
+                    experience: "4 thn penyusunan SOP & kajian perizinan",
+                    beiScore: 85,
+                    testScore: 87,
+                    feedback360: 88,
+                    workload: 50,
+                    availability: "Tersedia Penuh",
+                    portfolio: ["Penyederhanaan SOP OSS Daerah"]
+                }
+            ],
+            // Daftar penugasan aktif / menunggu persetujuan / selesai
+            assignments: [
+                {
+                    id: "ASG-2026-001",
+                    projectId: "PRJ-01",
+                    talentId: "ASN-101",
+                    status: "approved", // pending_approval | approved | completed
+                    progress: 60,
+                    mainTaskContinuity: "Terjaga Baik (Pembagian 60% Tugas Utama / 40% Proyek)",
+                    milestones: [
+                        { label: "Kick-off & Pemetaan Sumber Data Pajak", done: true },
+                        { label: "Pengembangan Model Integrasi & Prototipe Dashboard", done: true },
+                        { label: "Uji Coba Teknis & Penyusunan SOP Pemeliharaan", done: false }
+                    ],
+                    approvingOfficial: "Kepala BKPSDM & Kepala Dinas Kominfo",
+                    evaluation: null
+                }
+            ]
+        });
+
+        let appState = getInitialState();
+        let activeStageId = 1;
+        let activeSimTab = 1;
+
+        // =========================================================================
+        // 3. UTILITAS UI: TOAST NOTIFICATION & MODAL DOKUMEN
+        // =========================================================================
+        function showToast(message, type = "info") {
+            try {
+                const container = document.getElementById("toastContainer");
+                const toast = document.createElement("div");
+                const styles = {
+                    success: "bg-emerald-700 text-white border-emerald-500",
+                    info: "bg-gov-900 text-white border-gov-700",
+                    warning: "bg-amber-600 text-white border-amber-400"
+                };
+                toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all duration-300 ${styles[type] || styles.info}`;
+                toast.innerHTML = `
+                    <span>${message}</span>
+                    <button type="button" class="text-white/80 hover:text-white font-bold ml-2" aria-label="Tutup">&times;</button>
+                `;
+                toast.querySelector("button").addEventListener("click", () => toast.remove());
+                container.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.classList.add("opacity-0", "translate-y-2");
+                    setTimeout(() => toast.remove(), 300);
+                }, 4000);
+            } catch (err) {
+                console.error("Gagal menampilkan notifikasi:", err);
+            }
+        }
+
+        // =========================================================================
+        // 4. RENDER BAGIAN 6 TAHAPAN KONSEP
+        // =========================================================================
+        function renderStageSection() {
+            const tabsEl = document.getElementById("stageTabs");
+            const cardEl = document.getElementById("stageDetailCard");
+
+            tabsEl.innerHTML = stagesData.map(stage => {
+                const isActive = stage.id === activeStageId;
+                return `
+                    <button type="button"
+                        onclick="selectStage(${stage.id})"
+                        role="tab"
+                        aria-selected="${isActive}"
+                        class="p-3 rounded-xl border text-left transition-all flex flex-col justify-between gap-1.5 ${
+                            isActive
+                                ? 'bg-gov-800 text-white border-gov-800 shadow-md ring-2 ring-gov-600/30'
+                                : 'bg-white text-slate-700 border-slate-200 hover:border-gov-300 hover:bg-gov-50/50'
+                        }">
+                        <span class="text-[11px] font-bold uppercase tracking-wider ${isActive ? 'text-teal-300' : 'text-slate-400'}">Tahap 0${stage.id}</span>
+                        <span class="text-xs sm:text-sm font-bold leading-snug">${stage.shortTitle}</span>
+                    </button>
+                `;
+            }).join("");
+
+            const current = stagesData.find(s => s.id === activeStageId);
+            cardEl.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-8 p-6 sm:p-8 space-y-5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold ${current.badgeColor}">Tahapan ${current.id} dari 6</span>
+                            ${current.actors.map(actor => `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">${actor}</span>`).join("")}
+                        </div>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">${current.title}</h3>
+                            <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">${current.summary}</p>
+                        </div>
+                        <div class="space-y-3 pt-2">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Mekanisme Pelaksanaan:</h4>
+                            <ul class="space-y-2.5">
+                                ${current.details.map(item => `
+                                    <li class="flex items-start gap-3 text-sm text-slate-700 leading-relaxed">
+                                        <span class="w-5 h-5 rounded-full bg-tealGov-100 text-tealGov-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                                        <span>${item}</span>
+                                    </li>
+                                `).join("")}
+                            </ul>
+                        </div>
+                        <div class="pt-4 flex items-center justify-between border-t border-slate-100">
+                            <button type="button" onclick="selectStage(${current.id > 1 ? current.id - 1 : 6})" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-gov-800 hover:bg-slate-100 rounded-xl transition-colors">
+                                &larr; Tahap Sebelumnya
+                            </button>
+                            <button type="button" onclick="selectStage(${current.id < 6 ? current.id + 1 : 1})" class="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-gov-800 hover:bg-gov-700 rounded-xl transition-colors">
+                                Tahap Berikutnya &rarr;
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4 bg-slate-900 text-white p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-teal-500/20 border border-teal-400/30 text-teal-300 flex items-center justify-center font-extrabold text-xl">
+                                0${current.id}
+                            </div>
+                            <h4 class="text-sm font-bold uppercase tracking-wider text-teal-300">${current.highlightsTitle}</h4>
+                            <div class="space-y-2.5">
+                                ${current.highlights.map(h => `
+                                    <div class="px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-slate-100 flex items-center gap-2.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0"></span>
+                                        <span>${h}</span>
+                                    </div>
+                                `).join("")}
+                            </div>
+                        </div>
+                        <a href="#simulasi" onclick="switchSimTab(${current.id === 3 ? 2 : current.id})" class="w-full py-3 px-4 text-center text-xs sm:text-sm font-semibold text-gov-900 bg-teal-300 hover:bg-teal-200 rounded-xl transition-colors">
+                            Praktikkan Tahap Ini di Simulasi &rarr;
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectStage(id) {
+            activeStageId = id;
+            renderStageSection();
+        }
+
+        // =========================================================================
+        // 5. LOGIKA SIMULASI INTERAKTIF (TAHAP 1 - TAHAP 6)
+        // =========================================================================
+        function updateHeroStats() {
+            const verifiedCount = appState.projects.filter(p => p.status === "verified").length;
+            document.getElementById("heroStatProjects").textContent = verifiedCount;
+            document.getElementById("heroStatTalents").textContent = appState.talents.length;
+        }
+
+        function switchSimTab(tabNum) {
+            activeSimTab = Number(tabNum);
+            // Update tampilan tombol tab
+            document.querySelectorAll(".sim-tab-btn").forEach(btn => {
+                const btnTab = Number(btn.getAttribute("data-sim-tab"));
+                if (btnTab === activeSimTab) {
+                    btn.className = "sim-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-tealGov-600 text-white shadow";
+                } else {
+                    btn.className = "sim-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-slate-300 hover:bg-white/10";
+                }
+            });
+
+            // Sembunyikan semua panel, tampilkan yang aktif
+            document.querySelectorAll(".sim-panel").forEach(panel => panel.classList.add("hidden"));
+            const targetPanel = document.getElementById(`simPanel${activeSimTab}`);
+            if (targetPanel) targetPanel.classList.remove("hidden");
+
+            renderAllSimPanels();
+        }
+
+        function renderAllSimPanels() {
+            updateHeroStats();
+            renderProjectsList();
+            renderCandidateMatching();
+            renderApprovalList();
+            renderMonitoringList();
+            renderEvaluationList();
+        }
+
+        // --- TAHAP 1: Render Daftar Pengajuan Proyek & Verifikasi BKPSDM ---
+        function renderProjectsList() {
+            const container = document.getElementById("projectListContainer");
+            container.innerHTML = appState.projects.map(proj => {
+                const isVerified = proj.status === "verified";
+                return `
+                    <div class="p-4 sm:p-5 rounded-2xl border ${isVerified ? 'border-emerald-200 bg-emerald-50/30' : 'border-amber-200 bg-amber-50/30'} space-y-3 transition-all">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-xs font-bold text-slate-500">${proj.id}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isVerified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                        ${isVerified ? '✓ Terverifikasi BKPSDM' : '⏳ Menunggu Verifikasi BKPSDM'}
+                                    </span>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 mt-1">${proj.name}</h4>
+                                <p class="text-xs font-medium text-gov-700">${proj.opdPenerima}</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">
+                                ${proj.competency}
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${proj.description}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-white p-3 rounded-xl border border-slate-200/80">
+                            <div><span class="text-slate-400 block">Target Keluaran:</span><strong class="text-slate-800">${proj.output}</strong></div>
+                            <div><span class="text-slate-400 block">Durasi:</span><strong class="text-slate-800">${proj.duration}</strong></div>
+                            <div><span class="text-slate-400 block">Kebutuhan ASN:</span><strong class="text-slate-800">${proj.quota} Pegawai</strong></div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+                            ${!isVerified ? `
+                                <button type="button" onclick="verifyProject('${proj.id}')" class="px-4 py-2 text-xs font-semibold text-white bg-tealGov-600 hover:bg-tealGov-700 rounded-xl shadow-sm transition-colors">
+                                    ✓ Verifikasi Proyek (BKPSDM)
+                                </button>
+                            ` : `
+                                <button type="button" onclick="goToMatching('${proj.id}')" class="px-4 py-2 text-xs font-semibold text-white bg-gov-800 hover:bg-gov-700 rounded-xl shadow-sm transition-colors">
+                                    Lanjut ke Pemetaan Kandidat &rarr;
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function verifyProject(projectId) {
+            const proj = appState.projects.find(p => p.id === projectId);
+            if (proj) {
+                proj.status = "verified";
+                showToast(`Proyek "${proj.name}" berhasil diverifikasi oleh BKPSDM.`, "success");
+                renderAllSimPanels();
+            }
+        }
+
+        function goToMatching(projectId) {
+            switchSimTab(2);
+            const selectEl = document.getElementById("matchProjectSelect");
+            if (selectEl) {
+                selectEl.value = projectId;
+                renderCandidateMatching();
+            }
+        }
+
+        // --- TAHAP 2 & 3: Pemetaan Kompetensi & Rekomendasi Kandidat ---
+        function calculateMatchScore(talent, project) {
+            // Skor kecocokan berdasarkan kompetensi utama + rata-rata BEI, Tes Kemampuan, 360° Feedback
+            const hasPrimarySkill = talent.skills.includes(project.competency);
+            const assessmentAvg = (talent.beiScore + talent.testScore + talent.feedback360) / 3;
+            const skillBonus = hasPrimarySkill ? 12 : -18;
+            // Penyesuaian kecil jika beban kerja sangat tinggi
+            const workloadPenalty = talent.workload > 72 ? -3 : 0;
+            return Math.max(45, Math.min(99, Math.round(assessmentAvg * 0.88 + skillBonus + workloadPenalty)));
+        }
+
+        function renderCandidateMatching() {
+            const selectEl = document.getElementById("matchProjectSelect");
+            const gridEl = document.getElementById("candidateGrid");
+
+            const verifiedProjects = appState.projects.filter(p => p.status === "verified");
+            if (verifiedProjects.length === 0) {
+                selectEl.innerHTML = `<option value="">Belum ada proyek terverifikasi</option>`;
+                gridEl.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-sm">Silakan verifikasi proyek terlebih dahulu di Tahap 1.</div>`;
+                return;
+            }
+
+            const prevVal = selectEl.value;
+            selectEl.innerHTML = verifiedProjects.map(p => `<option value="${p.id}">${p.id} — ${p.name}</option>`).join("");
+            if (verifiedProjects.some(p => p.id === prevVal)) {
+                selectEl.value = prevVal;
+            }
+
+            const selectedProject = verifiedProjects.find(p => p.id === selectEl.value) || verifiedProjects[0];
+
+            // Urutkan kandidat berdasarkan skor kesesuaian tertinggi
+            const rankedTalents = appState.talents
+                .map(t => ({ ...t, matchScore: calculateMatchScore(t, selectedProject) }))
+                .sort((a, b) => b.matchScore - a.matchScore);
+
+            gridEl.innerHTML = rankedTalents.map((talent, index) => {
+                const alreadyAssigned = appState.assignments.some(a => a.projectId === selectedProject.id && a.talentId === talent.id);
+                const isTopMatch = talent.matchScore >= 85;
+                return `
+                    <div class="rounded-2xl border ${isTopMatch ? 'border-tealGov-300 bg-white ring-1 ring-tealGov-500/20' : 'border-slate-200 bg-slate-50/60'} p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+                        <div class="space-y-3.5">
+                            <!-- Header Kandidat -->
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold ${isTopMatch ? 'bg-tealGov-100 text-tealGov-700' : 'bg-slate-200 text-slate-700'} mb-1">
+                                        ${index === 0 ? '★ Rekomendasi Utama' : `Peringkat #${index + 1}`}
+                                    </span>
+                                    <h4 class="font-bold text-slate-900 text-sm sm:text-base">${talent.name}</h4>
+                                    <p class="text-xs text-slate-500">${talent.jabatan}</p>
+                                    <p class="text-xs font-semibold text-gov-700 mt-0.5">${talent.opdAsal}</p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <div class="w-12 h-12 rounded-xl ${isTopMatch ? 'bg-tealGov-600 text-white' : 'bg-slate-200 text-slate-800'} flex flex-col items-center justify-center shadow-sm">
+                                        <span class="text-sm font-extrabold leading-none">${talent.matchScore}%</span>
+                                        <span class="text-[9px] uppercase">Cocok</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Profil Kompetensi Sah -->
+                            <div class="text-xs space-y-1.5 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+                                <p><span class="text-slate-500">Pendidikan:</span> <strong class="text-slate-800">${talent.education}</strong></p>
+                                <p><span class="text-slate-500">Sertifikasi:</span> <span class="text-slate-700">${talent.certifications}</span></p>
+                                <p><span class="text-slate-500">Pengalaman:</span> <span class="text-slate-700">${talent.experience}</span></p>
+                                <div class="flex flex-wrap gap-1 pt-1">
+                                    ${talent.skills.map(sk => `
+                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${sk === selectedProject.competency ? 'bg-gov-800 text-white' : 'bg-white border border-slate-200 text-slate-600'}">${sk}</span>
+                                    `).join("")}
+                                </div>
+                            </div>
+
+                            <!-- Penilaian Objektif: BEI, Tes Kemampuan, 360° -->
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div class="bg-white border border-slate-200 rounded-lg p-2">
+                                    <span class="block text-[10px] text-slate-400 font-semibold">BEI</span>
+                                    <span class="text-sm font-bold text-slate-800">${talent.beiScore}</span>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-lg p-2">
+                                    <span class="block text-[10px] text-slate-400 font-semibold">Tes Teknis</span>
+                                    <span class="text-sm font-bold text-slate-800">${talent.testScore}</span>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-lg p-2">
+                                    <span class="block text-[10px] text-slate-400 font-semibold">360° FB</span>
+                                    <span class="text-sm font-bold text-slate-800">${talent.feedback360}</span>
+                                </div>
+                            </div>
+
+                            <!-- Beban Kerja & Ketersediaan -->
+                            <div class="space-y-1">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-slate-500">Beban Kerja OPD Asal:</span>
+                                    <span class="font-bold ${talent.workload > 70 ? 'text-amber-600' : 'text-emerald-600'}">${talent.workload}%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                    <div class="h-full rounded-full ${talent.workload > 70 ? 'bg-amber-500' : 'bg-emerald-500'}" style="width: ${talent.workload}%"></div>
+                                </div>
+                                <p class="text-[11px] text-slate-500 pt-0.5">Status: <strong class="text-slate-700">${talent.availability}</strong></p>
+                            </div>
+                        </div>
+
+                        <!-- Aksi Ajukan ke Tahap 4 -->
+                        <div class="pt-4 mt-4 border-t border-slate-100">
+                            ${alreadyAssigned ? `
+                                <button type="button" onclick="switchSimTab(4)" class="w-full py-2.5 px-3 rounded-xl text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                    ✓ Sudah Diajukan (Lihat Tahap 4)
+                                </button>
+                            ` : `
+                                <button type="button" onclick="proposeCandidate('${selectedProject.id}', '${talent.id}')" class="w-full py-2.5 px-3 rounded-xl text-xs font-semibold text-white bg-gov-800 hover:bg-gov-700 transition-colors shadow-sm">
+                                    Konfirmasi & Ajukan ke OPD Asal
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function proposeCandidate(projectId, talentId) {
+            const exists = appState.assignments.some(a => a.projectId === projectId && a.talentId === talentId);
+            if (exists) {
+                showToast("Kandidat sudah diajukan untuk proyek ini.", "warning");
+                return;
+            }
+            const talent = appState.talents.find(t => t.id === talentId);
+            const newId = `ASG-2026-00${appState.assignments.length + 1}`;
+            appState.assignments.unshift({
+                id: newId,
+                projectId,
+                talentId,
+                status: "pending_approval",
+                progress: 0,
+                mainTaskContinuity: "Menunggu Pengaturan Jadwal OPD Asal",
+                milestones: [
+                    { label: "Koordinasi Awal & Penyelarasan Target Keluaran", done: false },
+                    { label: "Pelaksanaan Pekerjaan Utama Proyek", done: false },
+                    { label: "Finalisasi & Serah Terima Keluaran Proyek", done: false }
+                ],
+                approvingOfficial: `Kepala BKPSDM & Kepala ${talent.opdAsal}`,
+                evaluation: null
+            });
+
+            showToast(`Usulan penugasan ${talent.name} telah dikirim ke ${talent.opdAsal} untuk persetujuan.`, "success");
+            switchSimTab(4);
+        }
+
+        // --- TAHAP 4: Persetujuan OPD Asal & Dokumen Penugasan ---
+        function renderApprovalList() {
+            const container = document.getElementById("approvalListContainer");
+            if (appState.assignments.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm">Belum ada pengajuan penugasan. Silakan pilih kandidat di Tahap 2-3.</div>`;
+                return;
+            }
+
+            container.innerHTML = appState.assignments.map(asg => {
+                const proj = appState.projects.find(p => p.id === asg.projectId);
+                const talent = appState.talents.find(t => t.id === asg.talentId);
+                const isPending = asg.status === "pending_approval";
+
+                return `
+                    <div class="p-5 rounded-2xl border ${isPending ? 'border-amber-200 bg-amber-50/40' : 'border-emerald-200 bg-white'} shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-start justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-xs font-bold text-slate-500">${asg.id}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isPending ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                                        ${isPending ? '⏳ Menunggu Persetujuan OPD Asal' : '✓ Disetujui & Dokumen Terbit'}
+                                    </span>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 mt-1">${talent.name} <span class="text-xs font-normal text-slate-500">(${talent.jabatan})</span></h4>
+                                <p class="text-xs text-slate-600 mt-0.5">
+                                    <strong>OPD Asal:</strong> ${talent.opdAsal} &rarr; <strong>OPD Penerima:</strong> ${proj.opdPenerima}
+                                </p>
+                            </div>
+                            <div class="text-xs bg-slate-100 px-3 py-2 rounded-xl">
+                                <span class="text-slate-500 block">Beban Kerja Tugas Utama:</span>
+                                <strong class="${talent.workload > 70 ? 'text-amber-700' : 'text-emerald-700'}">${talent.workload}% (${talent.availability})</strong>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 text-xs space-y-1">
+                            <p><strong class="text-slate-800">Proyek:</strong> ${proj.name}</p>
+                            <p><strong class="text-slate-800">Target Keluaran:</strong> ${proj.output}</p>
+                            <p><strong class="text-slate-800">Durasi:</strong> ${proj.duration}</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-end gap-2.5">
+                            ${isPending ? `
+                                <button type="button" onclick="rejectAssignment('${asg.id}')" class="px-4 py-2 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition-colors">
+                                    Tunda / Beban Kerja Padat
+                                </button>
+                                <button type="button" onclick="approveAssignment('${asg.id}')" class="px-4 py-2 text-xs font-semibold text-white bg-tealGov-600 hover:bg-tealGov-700 rounded-xl shadow-sm transition-colors">
+                                    ✓ Setujui (OPD Asal) & Terbitkan Dokumen (BKPSDM)
+                                </button>
+                            ` : `
+                                <button type="button" onclick="openDocModal('${asg.id}')" class="px-4 py-2 text-xs font-semibold text-gov-800 bg-gov-50 hover:bg-gov-100 border border-gov-200 rounded-xl transition-colors">
+                                    📄 Lihat Dokumen Penugasan
+                                </button>
+                                <button type="button" onclick="switchSimTab(5)" class="px-4 py-2 text-xs font-semibold text-white bg-gov-800 hover:bg-gov-700 rounded-xl transition-colors">
+                                    Pantau Pelaksanaan &rarr;
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function approveAssignment(asgId) {
+            const asg = appState.assignments.find(a => a.id === asgId);
+            if (asg) {
+                asg.status = "approved";
+                asg.mainTaskContinuity = "Terjaga Baik (Pengaturan Proporsional Disepakati OPD Asal)";
+                showToast("Penugasan disetujui OPD Asal & Dokumen Penugasan resmi telah diterbitkan oleh BKPSDM.", "success");
+                renderAllSimPanels();
+                openDocModal(asgId);
+            }
+        }
+
+        function rejectAssignment(asgId) {
+            appState.assignments = appState.assignments.filter(a => a.id !== asgId);
+            showToast("Usulan ditangguhkan oleh OPD Asal demi keberlangsungan tugas utama. Silakan pilih kandidat lain.", "warning");
+            renderAllSimPanels();
+        }
+
+        // --- MODAL DOKUMEN PENUGASAN RESMI (Memuat seluruh elemen wajib prompt) ---
+        let currentDocText = "";
+        function openDocModal(asgId) {
+            const asg = appState.assignments.find(a => a.id === asgId);
+            if (!asg) return;
+            const proj = appState.projects.find(p => p.id === asg.projectId);
+            const talent = appState.talents.find(t => t.id === asg.talentId);
+
+            currentDocText = `DOKUMEN PENUGASAN LINTAS-OPD (SITERA)\nNomor: ${asg.id}/BKPSDM/2026\nIdentitas Pegawai: ${talent.name} (NIP: ${talent.nip} - ${talent.jabatan})\nOPD Asal: ${talent.opdAsal}\nOPD Penerima: ${proj.opdPenerima}\nNama Proyek: ${proj.name}\nUraian Pekerjaan: ${proj.description}\nJangka Waktu: ${proj.duration}\nTarget Keluaran: ${proj.output}\nPembagian Tanggung Jawab: OPD Penerima memberikan arahan teknis & pemantauan proyek; OPD Asal menjaga pengelolaan kepegawaian & tugas utama.\nPejabat Pemberi Persetujuan: ${asg.approvingOfficial}`;
+
+            const bodyEl = document.getElementById("docModalBody");
+            bodyEl.innerHTML = `
+                <div class="border-b-2 border-slate-800 pb-3 text-center">
+                    <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Pemerintah Daerah • Sistem Integrasi Talenta (SITERA)</p>
+                    <h4 class="text-base font-extrabold text-slate-900 mt-0.5">NOTA / SURAT TUGAS PROYEK LINTAS-OPD</h4>
+                    <p class="text-xs text-slate-500">Nomor Registrasi: ${asg.id}/BKPSDM/2026</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+                    <div>
+                        <span class="text-slate-400 block">1. Identitas Pegawai ASN:</span>
+                        <strong class="text-slate-900 block">${talent.name}</strong>
+                        <span class="text-slate-600">NIP. ${talent.nip}</span><br>
+                        <span class="text-slate-600">${talent.jabatan}</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block">2. Unit Kerja Terkait:</span>
+                        <span class="block"><strong>OPD Asal:</strong> ${talent.opdAsal}</span>
+                        <span class="block mt-1"><strong>OPD Penerima:</strong> ${proj.opdPenerima}</span>
+                    </div>
+                </div>
+                <div class="space-y-2.5 text-xs sm:text-sm">
+                    <div>
+                        <span class="font-bold text-slate-900 block">3. Uraian Pekerjaan Proyek:</span>
+                        <p class="text-slate-600">${proj.name} — ${proj.description}</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3 rounded-xl bg-gov-50/60 border border-gov-100">
+                            <span class="font-bold text-gov-900 block text-xs">4. Jangka Waktu Penugasan:</span>
+                            <p class="text-slate-700 font-medium">${proj.duration}</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-tealGov-50/60 border border-tealGov-100">
+                            <span class="font-bold text-tealGov-900 block text-xs">5. Target Keluaran (Output):</span>
+                            <p class="text-slate-700 font-medium">${proj.output}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-900 block">6. Pembagian Tanggung Jawab:</span>
+                        <ul class="list-disc pl-5 text-slate-600 space-y-1 mt-1 text-xs">
+                            <li><strong>OPD Penerima:</strong> Memberikan arahan teknis, fasilitasi proyek, dan pemantauan perkembangan pekerjaan.</li>
+                            <li><strong>OPD Asal:</strong> Tetap mengelola administrasi kepegawaian dan memastikan keberlangsungan tugas utama sesuai proporsi penugasan.</li>
+                        </ul>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
+                        <div>
+                            <span class="text-slate-400 block">7. Pejabat Pemberi Persetujuan:</span>
+                            <strong class="text-slate-900">${asg.approvingOfficial}</strong>
+                        </div>
+                        <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold">SAH TERVERIFIKASI</span>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById("docModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeDocModal() {
+            const modal = document.getElementById("docModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // --- TAHAP 5: Pelaksanaan & Pemantauan Penugasan ---
+        function renderMonitoringList() {
+            const container = document.getElementById("monitoringListContainer");
+            const activeAsg = appState.assignments.filter(a => a.status === "approved" || a.status === "completed");
+
+            if (activeAsg.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm">Belum ada penugasan yang disetujui. Silakan setujui penugasan pada Tahap 4.</div>`;
+                return;
+            }
+
+            container.innerHTML = activeAsg.map(asg => {
+                const proj = appState.projects.find(p => p.id === asg.projectId);
+                const talent = appState.talents.find(t => t.id === asg.talentId);
+                const doneCount = asg.milestones.filter(m => m.done).length;
+                const calcProgress = Math.round((doneCount / asg.milestones.length) * 100);
+                asg.progress = calcProgress;
+
+                return `
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-white shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-start justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-bold text-gov-700">${asg.id} • ${proj.opdPenerima}</span>
+                                <h4 class="text-base font-bold text-slate-900 mt-0.5">${proj.name}</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Pelaksana: <strong>${talent.name}</strong> (Asal: ${talent.opdAsal})</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold ${calcProgress === 100 ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">
+                                Progres: ${calcProgress}%
+                            </span>
+                        </div>
+
+                        <!-- Bar Progres -->
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-gov-600 to-tealGov-500 transition-all duration-300" style="width: ${calcProgress}%"></div>
+                        </div>
+
+                        <!-- Checklist Pemantauan Teknis OPD Penerima & Status OPD Asal -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                            <div class="lg:col-span-7 bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-2.5">
+                                <p class="text-xs font-bold text-slate-700 uppercase tracking-wider">Pemantauan Milestone (Arahan OPD Penerima):</p>
+                                ${asg.milestones.map((m, idx) => `
+                                    <label class="flex items-start gap-3 text-xs sm:text-sm text-slate-700 cursor-pointer p-1.5 rounded-lg hover:bg-white transition-colors">
+                                        <input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleMilestone('${asg.id}', ${idx})" class="mt-0.5 w-4 h-4 rounded text-tealGov-600 focus:ring-tealGov-500">
+                                        <span class="${m.done ? 'line-through text-slate-400' : 'font-medium'}">${m.label}</span>
+                                    </label>
+                                `).join("")}
+                            </div>
+                            <div class="lg:col-span-5 bg-gov-50/50 p-4 rounded-xl border border-gov-100 flex flex-col justify-between space-y-3">
+                                <div class="space-y-1.5">
+                                    <p class="text-xs font-bold text-gov-900 uppercase tracking-wider">Status Kepegawaian (OPD Asal):</p>
+                                    <p class="text-xs text-slate-700 leading-relaxed">${asg.mainTaskContinuity}</p>
+                                    <p class="text-[11px] text-slate-500 pt-1">Durasi: <strong>${proj.duration}</strong></p>
+                                </div>
+                                ${calcProgress === 100 ? `
+                                    <button type="button" onclick="switchSimTab(6)" class="w-full py-2.5 px-3 text-xs font-semibold text-white bg-purple-700 hover:bg-purple-800 rounded-xl shadow-sm transition-colors">
+                                        Proyek Selesai &rarr; Lanjut Evaluasi Tahap 6
+                                    </button>
+                                ` : `
+                                    <p class="text-[11px] text-gov-700 italic">Centang seluruh milestone di samping untuk menyelesaikan proyek dan membuka Evaluasi Tahap 6.</p>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function toggleMilestone(asgId, milestoneIdx) {
+            const asg = appState.assignments.find(a => a.id === asgId);
+            if (asg && asg.milestones[milestoneIdx]) {
+                asg.milestones[milestoneIdx].done = !asg.milestones[milestoneIdx].done;
+                const allDone = asg.milestones.every(m => m.done);
+                if (allDone) {
+                    showToast("Seluruh target milestone tercapai (100%). Siap dinilai pada Tahap 6!", "success");
+                }
+                renderAllSimPanels();
+            }
+        }
+
+        // --- TAHAP 6: Evaluasi Bersama & Dokumentasi Manajemen Talenta ---
+        function renderEvaluationList() {
+            const container = document.getElementById("evaluationListContainer");
+            const readyList = appState.assignments.filter(a => a.status === "approved" || a.status === "completed");
+
+            if (readyList.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm">Belum ada penugasan aktif untuk dievaluasi.</div>`;
+                return;
+            }
+
+            container.innerHTML = readyList.map(asg => {
+                const proj = appState.projects.find(p => p.id === asg.projectId);
+                const talent = appState.talents.find(t => t.id === asg.talentId);
+
+                if (asg.evaluation) {
+                    return `
+                        <div class="p-6 rounded-2xl border border-purple-200 bg-purple-50/40 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">✓ Terevaluasi & Terdokumentasi</span>
+                                    <h4 class="text-base font-bold text-slate-900 mt-1.5">${proj.name}</h4>
+                                    <p class="text-xs text-slate-600">${talent.name} (${talent.opdAsal})</p>
+                                </div>
+                                <div class="px-4 py-2 rounded-xl bg-white border border-purple-200 text-center">
+                                    <span class="text-[10px] uppercase font-bold text-slate-400 block">Predikat Hasil</span>
+                                    <span class="text-sm font-extrabold text-purple-800">${asg.evaluation.rating}</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1">
+                                    <span class="font-bold text-gov-800 block">Penilaian OPD Penerima (${proj.opdPenerima}):</span>
+                                    <p class="text-slate-600">Capaian Keluaran, Ketepatan Waktu & Kualitas: <strong>${asg.evaluation.score}/100</strong></p>
+                                    <p class="text-slate-600 italic">"${asg.evaluation.penerimaNote}"</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1">
+                                    <span class="font-bold text-amber-800 block">Catatan Perkembangan OPD Asal (${talent.opdAsal}):</span>
+                                    <p class="text-slate-600">Kompetensi Berkembang: <strong>${asg.evaluation.competencyGrowth}</strong></p>
+                                    <p class="text-slate-600 italic">"${asg.evaluation.asalNote}"</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-900 text-slate-200 p-4 rounded-xl text-xs space-y-1">
+                                <p class="font-bold text-teal-300">Dokumentasi Portofolio Manajemen Talenta ASN:</p>
+                                <p>Pengalaman proyek ini telah dicatat ke riwayat kompetensi ${talent.name} sebagai referensi pengembangan & penugasan berikutnya (selaras ketentuan kinerja kepegawaian).</p>
+                                <div class="flex flex-wrap gap-1.5 pt-1.5">
+                                    ${talent.portfolio.map(pf => `<span class="px-2.5 py-1 rounded-md bg-white/10 text-[11px]">🏅 ${pf}</span>`).join("")}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Jika belum dievaluasi, tampilkan formulir evaluasi
+                return `
+                    <div class="p-5 sm:p-6 rounded-2xl border border-slate-200 bg-white shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h4 class="text-base font-bold text-slate-900">${proj.name}</h4>
+                                <p class="text-xs text-slate-600">Pelaksana: <strong>${talent.name}</strong> • Progres: <strong>${asg.progress}%</strong></p>
+                            </div>
+                            ${asg.progress < 100 ? `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-semibold">Selesaikan milestone di Tahap 5 (opsional tetap bisa simulasi)</span>` : ''}
+                        </div>
+
+                        <form onsubmit="submitEvaluation(event, '${asg.id}')" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                            <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <p class="text-xs font-bold text-gov-800 uppercase">Input OPD Penerima (${proj.opdPenerima})</p>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Skor Capaian, Ketepatan Waktu & Kualitas (1-100)</label>
+                                    <input name="score" type="number" min="60" max="100" value="93" required class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Ulasan Kontribusi & Kualitas Keluaran</label>
+                                    <textarea name="penerimaNote" rows="2" required class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white">Keluaran proyek tercapai tepat waktu dengan kualitas analisis sangat baik dan langsung dimanfaatkan pimpinan.</textarea>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <p class="text-xs font-bold text-amber-800 uppercase">Input OPD Asal (${talent.opdAsal})</p>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Kompetensi Baru yang Berkembang</label>
+                                    <input name="competencyGrowth" type="text" required value="Kolaborasi Lintas Sektor & ${proj.competency}" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Perkembangan Pegawai</label>
+                                    <textarea name="asalNote" rows="2" required class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white">Tugas utama tetap terselesaikan dengan baik, pegawai membawa praktik kerja baru yang positif bagi unit asal.</textarea>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-2 flex justify-end">
+                                <button type="submit" class="px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-purple-700 hover:bg-purple-800 rounded-xl shadow transition-colors">
+                                    Simpan Evaluasi & Dokumentasikan ke Manajemen Talenta
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function submitEvaluation(event, asgId) {
+            event.preventDefault();
+            try {
+                const form = event.target;
+                const score = Number(form.score.value);
+                const penerimaNote = form.penerimaNote.value.trim();
+                const competencyGrowth = form.competencyGrowth.value.trim();
+                const asalNote = form.asalNote.value.trim();
+
+                const asg = appState.assignments.find(a => a.id === asgId);
+                const proj = appState.projects.find(p => p.id === asg.projectId);
+                const talent = appState.talents.find(t => t.id === asg.talentId);
+
+                asg.status = "completed";
+                asg.progress = 100;
+                asg.milestones.forEach(m => m.done = true);
+                asg.evaluation = {
+                    score,
+                    rating: score >= 90 ? "Sangat Baik" : score >= 80 ? "Baik" : "Cukup Baik",
+                    penerimaNote,
+                    competencyGrowth,
+                    asalNote
+                };
+
+                // Tambahkan ke dokumentasi portofolio talenta ASN
+                const portfolioEntry = `${proj.name} (${proj.opdPenerima})`;
+                if (!talent.portfolio.includes(portfolioEntry)) {
+                    talent.portfolio.unshift(portfolioEntry);
+                }
+
+                showToast(`Evaluasi selesai & terdokumentasi pada portofolio talenta ${talent.name}.`, "success");
+                renderAllSimPanels();
+            } catch (err) {
+                console.error("Kesalahan saat menyimpan evaluasi:", err);
+                showToast("Terjadi kesalahan saat menyimpan evaluasi.", "warning");
+            }
+        }
+
+        // =========================================================================
+        // 6. EVENT LISTENERS & INISIALISASI HALAMAN
+        // =========================================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                // Toggle Menu Mobile
+                const mobileBtn = document.getElementById("mobileMenuBtn");
+                const mobileMenu = document.getElementById("mobileMenu");
+                const iconOpen = document.getElementById("menuIconOpen");
+                const iconClose = document.getElementById("menuIconClose");
+
+                mobileBtn.addEventListener("click", () => {
+                    const isHidden = mobileMenu.classList.toggle("hidden");
+                    iconOpen.classList.toggle("hidden", !isHidden);
+                    iconClose.classList.toggle("hidden", isHidden);
+                });
+
+                document.querySelectorAll(".mobile-nav-link").forEach(link => {
+                    link.addEventListener("click", () => {
+                        mobileMenu.classList.add("hidden");
+                        iconOpen.classList.remove("hidden");
+                        iconClose.classList.add("hidden");
+                    });
+                });
+
+                // Listener Tab Simulasi
+                document.querySelectorAll(".sim-tab-btn").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        switchSimTab(btn.getAttribute("data-sim-tab"));
+                    });
+                });
+
+                // Listener Form Pengajuan Proyek Baru (Tahap 1)
+                document.getElementById("projectForm").addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const newProj = {
+                        id: `PRJ-0${appState.projects.length + 1}`,
+                        name: document.getElementById("projName").value.trim(),
+                        opdPenerima: document.getElementById("projOpd").value,
+                        competency: document.getElementById("projComp").value,
+                        description: document.getElementById("projDesc").value.trim(),
+                        output: document.getElementById("projOutput").value.trim(),
+                        duration: document.getElementById("projDuration").value,
+                        quota: Number(document.getElementById("projQuota").value) || 1,
+                        status: "pending"
+                    };
+                    appState.projects.unshift(newProj);
+                    e.target.reset();
+                    showToast(`Pengajuan proyek "${newProj.name}" berhasil dikirim ke BKPSDM untuk verifikasi.`, "success");
+                    renderAllSimPanels();
+                });
+
+                // Listener Perubahan Dropdown Proyek pada Tahap 2-3
+                document.getElementById("matchProjectSelect").addEventListener("change", renderCandidateMatching);
+
+                // Listener Reset Simulasi
+                document.getElementById("resetSimBtn").addEventListener("click", () => {
+                    appState = getInitialState();
+                    switchSimTab(1);
+                    showToast("Data simulasi SITERA telah dikembalikan ke kondisi awal.", "info");
+                });
+
+                // Listener Modal Dokumen Penugasan
+                document.getElementById("closeDocModal").addEventListener("click", closeDocModal);
+                document.getElementById("closeDocModalBtn").addEventListener("click", closeDocModal);
+                document.getElementById("docModal").addEventListener("click", (e) => {
+                    if (e.target.id === "docModal") closeDocModal();
+                });
+
+                // Salin Ringkasan Dokumen menggunakan document.execCommand('copy') untuk kompatibilitas iFrame
+                document.getElementById("copyDocBtn").addEventListener("click", () => {
+                    try {
+                        const textarea = document.createElement("textarea");
+                        textarea.value = currentDocText;
+                        textarea.style.position = "fixed";
+                        textarea.style.opacity = "0";
+                        document.body.appendChild(textarea);
+                        textarea.select();
+                        document.execCommand("copy");
+                        document.body.removeChild(textarea);
+                        showToast("Ringkasan Dokumen Penugasan berhasil disalin ke clipboard.", "success");
+                    } catch (err) {
+                        showToast("Gagal menyalin dokumen.", "warning");
+                    }
+                });
+
+                // Render Awal
+                renderStageSection();
+                renderAllSimPanels();
+            } catch (error) {
+                console.error("Kesalahan inisialisasi SITERA:", error);
+            }
+        });
+    </script>
+</body>
+</html>
